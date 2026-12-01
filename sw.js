@@ -1,4 +1,4 @@
-const CACHE='money-left-shell-v2';
+const CACHE='money-left-shell-v3';
 const FILES=['./','./index.html','./manifest.json','./icon2.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.filter(p=>p!=='./icon2.png')))));
 self.addEventListener('activate',e=>e.waitUntil(

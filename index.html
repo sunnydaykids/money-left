@@ -196,9 +196,9 @@ function render(){
  const start=monthKey(state.settings.startMonth||ym);
  document.getElementById('setupNotice').classList.toggle('hidden',state.bills.length>0);
  document.getElementById('setupNotice').textContent='First setup: add your real recurring bills and due days in the Bills tab, then set your opening balance in Settings. The starter monthly allowance is $4,120. Edit it if you are starting partway through a month.';
- const txs=[...state.transactions].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+ const txs=state.transactions.filter(t=>monthKey(t.date)===ym).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
  const list=document.getElementById('transactions');
- if(!txs.length)list.innerHTML='<div class="empty">No transactions yet. Add a purchase to get started.</div>';
+ if(!txs.length)list.innerHTML='<div class="empty">No activity recorded for this month yet. Add a purchase to get started.</div>';
  else list.innerHTML=txs.slice(0,60).map(t=>{const isIn=t.type==='income'||t.type==='refund';const icon=t.type==='bill'?'↻':t.type==='transfer'?'⇄':isIn?'+':'−';const sign=isIn?'+':'−';return `<div class="transaction"><div class="tx-icon">${icon}</div><div class="tx-main"><div class="tx-name">${esc(t.description)} ${t.auto?'<span class="pill">Scheduled</span>':''}</div><div class="tx-meta">${esc(t.date)} · ${esc(t.category||t.type)}</div></div><div class="tx-amount ${isIn?'positive':''}">${sign}${fmt(t.amount)}</div><div class="tx-tools">${t.auto?'<span class="muted">Auto</span>':`<button class="button-light" data-edit-tx="${esc(t.id)}">Edit</button><button class="button-light" data-del-tx="${esc(t.id)}">×</button>`}</div></div>`}).join('');
  const bl=document.getElementById('billsList');
  if(!state.bills.length)bl.innerHTML='<div class="empty">No recurring bills yet. Add rent and your other fixed bills here.</div>';

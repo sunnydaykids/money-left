@@ -10,6 +10,7 @@ A phone-friendly, installable PWA prototype for tracking one shared spending bal
 - Records recurring bills as expenses when the app is opened on or after their actual due dates.
 - Logs purchases, extra income, refunds, and transfers to savings.
 - Carries unused funds forward automatically.
+- Shows only the current month's purchases and bill-payment activity in the Recent Activity list. Older transactions remain saved for accurate balances and monthly summaries, but are no longer shown in that list.
 - Tracks labels for information only; there are no category spending limits.
 - Exports/imports a JSON backup.
 
